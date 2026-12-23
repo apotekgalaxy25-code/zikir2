@@ -1,0 +1,186 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Zikir Pagi Petang</title>
+<meta name="claude:search" content="Aplikasi dzikir pagi dan petang berbahasa Indonesia dengan bacaan Arab, terjemahan, dan sumber. Ada pencarian, favorit, penghitung bacaan, ukuran huruf, dan mode gelap.">
+<link href="https://fonts.googleapis.com/css2?family=Amiri&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f7f5;--card:#fff;--ink:#14302b;--mut:#587069;--acc:#0d6b5c;--on:#fff;--line:#d3e3de;box-sizing:border-box;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+:root[data-theme=dark]{--bg:#0c1b18;--card:#132824;--ink:#e6f2ee;--mut:#93ada6;--acc:#5fc9b0;--on:#06231d;--line:#244039}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Figtree,sans-serif}
+main{max-width:640px;margin:auto;padding:16px}h1{font-size:1.5rem;margin:0}
+.bar{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+button,input{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+button{cursor:pointer}button.on{background:var(--acc);color:var(--on)}input{width:100%;margin:12px 0}
+#cats{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px}#cats button{white-space:nowrap}
+article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:12px}
+h2{font-size:1rem;margin:0}.ar{font-family:Amiri,serif;direction:rtl;text-align:right;line-height:2.2;font-size:var(--fs,28px);margin:8px 0}
+small{color:var(--mut)}article p{margin:6px 0}
+
+body{font-family:-apple-system,system-ui,Roboto,sans-serif;background:linear-gradient(160deg,#bfe3ff,#e8d9ff 45%,#c9f5e4) fixed;min-height:100vh}
+:root[data-theme=dark] body{background:linear-gradient(160deg,#0b1a33,#24163d 45%,#06281f) fixed}
+:root{--card:rgba(255,255,255,.55);--line:rgba(255,255,255,.75)}
+:root[data-theme=dark]{--card:rgba(255,255,255,.09);--line:rgba(255,255,255,.18)}
+article,details,button,input,#cats{-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%)}
+article,details{border:1px solid var(--line);background:var(--card);border-radius:24px;padding:16px;margin-top:12px;box-shadow:0 8px 24px rgba(20,40,80,.12)}
+button,input{border-radius:999px}main{padding-bottom:110px}
+#cats{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:616px;margin:auto;padding:6px;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:32px;box-shadow:0 8px 30px rgba(20,40,80,.25);z-index:5}
+#cats button{flex:1;border:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:12px 2px;font-size:13px}
+#cats button.on{background:var(--acc);color:var(--on)}
+.hero{background:linear-gradient(180deg,#123d4a,#2b7a78 65%,#e8a96b);color:#fff;border-radius:28px;padding:36px 20px;margin-top:12px;text-align:center}.hero small{color:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+button.ubin{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:118px;border-radius:24px;padding:8px;font-size:14px;line-height:1.3;background:var(--acc);color:var(--on)}.ubin span{font-size:36px}
+[hidden]{display:none!important}
+.tutup p{filter:blur(9px);user-select:none}article button{margin-top:4px}h1{font-size:1.2rem}
+
+:root{--acc:#666a52;--on:#fff;--ink:#2e3025;--mut:#66685a}
+:root[data-theme=dark]{--acc:#c3c8ab;--on:#22241a;--ink:#f1f1ea;--mut:#b4b6a6}
+body{background:linear-gradient(165deg,#fbfbf8,#e4e6da 55%,#f3e2d1) fixed}
+:root[data-theme=dark] body{background:linear-gradient(165deg,#1d1f17,#2d3024 55%,#33271d) fixed}
+h1,h2{color:#9a6030}:root[data-theme=dark] h1,:root[data-theme=dark] h2{color:#e0b084}
+.hero{background:#fbfbf8;color:#2e3025;border:2px solid #979a85;padding:16px}.hero small{color:#9a6030}#next{color:#666a52;font-weight:600}
+.logo{width:180px;max-width:100%}.baris{display:flex;justify-content:space-between;border-bottom:1px solid #979a8555}
+.akhir{outline:3px solid #d09a68}.baca article{margin-top:2px;border-radius:12px;box-shadow:none}.baca article button{display:none}
+:root[data-warna=biru]{--acc:#1565a8;--on:#fff;--ink:#14252e;--mut:#4d636b}:root[data-warna=biru] body{background:linear-gradient(165deg,#f4f9ff,#d6e9fb 55%,#c9e4f5) fixed}:root[data-warna=biru] h1,:root[data-warna=biru] h2,:root[data-warna=biru] .hero small,:root[data-warna=biru] #next{color:#0f5288}:root[data-warna=biru] .hero{border-color:#1565a8;background:var(--card);color:var(--ink)}
+:root[data-warna=biru][data-theme=dark]{--acc:#8cc8ff;--on:#06231d;--ink:#eef6fb;--mut:#a9bcc6}:root[data-warna=biru][data-theme=dark] body{background:linear-gradient(165deg,#0b1724,#132c47 55%,#0e2433) fixed}:root[data-warna=biru][data-theme=dark] h1,:root[data-warna=biru][data-theme=dark] h2,:root[data-warna=biru][data-theme=dark] .hero small,:root[data-warna=biru][data-theme=dark] #next{color:#a9d6ff}:root[data-warna=biru][data-theme=dark] .hero{border-color:#8cc8ff;background:var(--card);color:var(--ink)}
+:root[data-warna=hijau]{--acc:#1c7a4d;--on:#fff;--ink:#14252e;--mut:#4d636b}:root[data-warna=hijau] body{background:linear-gradient(165deg,#f4fcf7,#d3f0df 55%,#c6ecd9) fixed}:root[data-warna=hijau] h1,:root[data-warna=hijau] h2,:root[data-warna=hijau] .hero small,:root[data-warna=hijau] #next{color:#14633d}:root[data-warna=hijau] .hero{border-color:#1c7a4d;background:var(--card);color:var(--ink)}
+:root[data-warna=hijau][data-theme=dark]{--acc:#7fdcae;--on:#06231d;--ink:#eef6fb;--mut:#a9bcc6}:root[data-warna=hijau][data-theme=dark] body{background:linear-gradient(165deg,#0b1b13,#123524 55%,#0e2a22) fixed}:root[data-warna=hijau][data-theme=dark] h1,:root[data-warna=hijau][data-theme=dark] h2,:root[data-warna=hijau][data-theme=dark] .hero small,:root[data-warna=hijau][data-theme=dark] #next{color:#a3ecc6}:root[data-warna=hijau][data-theme=dark] .hero{border-color:#7fdcae;background:var(--card);color:var(--ink)}
+.warna{display:flex;gap:8px;margin:12px 0}.warna button{flex:1}
+textarea{width:100%;margin:10px 0;font:13px monospace;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px}
+.kal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:10px 0;text-align:center}
+button.hari{min-height:58px;padding:2px;border-radius:14px;font-size:11px;white-space:pre-line;line-height:1.2}
+.hari.penuh{background:var(--acc);color:var(--on)}.hari.sebagian{outline:2px solid var(--acc)}.hari.pilih{box-shadow:0 0 0 3px #d09a68}
+</style></head><body><main>
+<div class="bar"><h1>Zikir Pagi Petang</h1><div><button id="kecil" aria-label="Perkecil huruf Arab">A−</button> <button id="besar" aria-label="Perbesar huruf Arab">A+</button> <button id="tema">Gelap/Terang</button></div></div>
+<input id="cari" placeholder="Cari dzikir" aria-label="Cari">
+<nav id="cats"></nav><section id="eval" hidden></section><section id="doa" hidden></section><section id="data" hidden></section><section id="sholat" hidden></section><section id="home"><div class="hero"><p>“Maka ingatlah kepada-Ku, niscaya Aku ingat kepadamu.”</p><small>QS. Al-Baqarah: 152</small><p id="next"></p></div><input id="q2" placeholder="Cari dzikir, lalu tekan Enter" aria-label="Cari dzikir"><div class="warna" role="group" aria-label="Pilih tema"><button data-w="">Zaitun</button><button data-w="biru">Biru</button><button data-w="hijau">Hijau</button></div><div class="grid"><button class="ubin" data-t="Pagi"><span>🌅</span>Dzikir Pagi</button><button class="ubin" data-t="Petang"><span>🌇</span>Dzikir Petang</button><button class="ubin" data-t="Quran"><span>📖</span>Al-Qur’an</button><button class="ubin" data-t="Favorit"><span>⭐</span>Favorit</button><button class="ubin" data-t="Panduan"><span>🕰️</span>Adab &amp; Waktu</button><button class="ubin" data-t="Sholat"><span>🕌</span>Jadwal Sholat</button><button class="ubin" data-t="Evaluasi"><span>📅</span>Evaluasi</button><button class="ubin" data-t="Doa"><span>🤲</span>Doa Harian</button><button class="ubin" data-t="Data"><span>💾</span>Simpan Data</button></div></section><div id="tandai" hidden></div><div id="list"></div><section id="quran" hidden></section><section id="info" hidden><details><summary><b>Muqaddimah</b></summary><p>Zikir adalah kebutuhan hati. Membiasakannya pagi dan petang menenangkan jiwa, menguatkan tauhid dan kesabaran, menjaga lisan, serta menjadi penjagaan dari keburukan.</p></details>
+<details><summary><b>Motivasi berzikir pagi dan petang</b></summary><p>Al-Qur’an berulang kali menganjurkan zikir dan tasbih di dua waktu ini, antara lain QS. Al-Ahzab: 41–42, An-Nur: 36, Thaha: 130, Qaf: 39, dan Ghafir: 55.</p></details>
+<details><summary><b>Waktu zikir pagi dan petang</b></summary><p>Pagi: sejak Subuh sampai waktu Dhuha, dengan kelonggaran hingga menjelang Zuhur. Petang: sejak Ashar sampai Isya, dengan kelonggaran hingga pertengahan malam. Bacaan yang dalilnya menyebut malam dibaca setelah matahari terbenam.</p></details>
+<details><summary><b>Adab berzikir</b></summary><p>Pilih bacaan yang sahih, hayati maknanya, baca dengan suara pelan dan sendiri-sendiri, tanpa mengangkat tangan. Berwudhu lebih baik, tetapi tidak wajib. Jika tidak sempat semua, baca sebagian.</p></details>
+<p><small>Diringkas dari Fiqh Zikir Pagi &amp; Petang, Ustadz Dr. Firanda Andirja. Penjelasan lengkap dan dalilnya ada di buku.</small></p>
+</section></main>
+<script>
+const D=[
+["Di atas fitrah Islam","{أَصْبَحْنَا|أَمْسَيْنَا} عَلَىٰ فِطْرَةِ الْإِسْلَامِ، وَعَلَىٰ كَلِمَةِ الْإِخْلَاصِ، وَعَلَىٰ دِينِ نَبِيِّنَا مُحَمَّدٍ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ، وَعَلَىٰ مِلَّةِ أَبِينَا إِبْرَاهِيمَ حَنِيفًا مُسْلِمًا وَمَا كَانَ مِنَ الْمُشْرِكِينَ","Di waktu {pagi|petang} kami berada di atas fitrah Islam, kalimat ikhlas, agama Nabi Muhammad, dan ajaran Ibrahim yang lurus, yang bukan orang musyrik.","HR. Ahmad",1],
+["Ridha","رَضِيتُ بِاللهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ نَبِيًّا","Aku ridha Allah sebagai Tuhan, Islam sebagai agama, dan Muhammad sebagai nabi.","HR. Ahmad dan Tirmidzi",3],
+["Ilmu, rezeki, amal","اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا","Ya Allah, aku memohon ilmu yang bermanfaat, rezeki yang baik, dan amal yang diterima.","HR. Ibnu As-Sunni, setelah shalat Subuh",1,"P"],
+["Dengan-Mu kami hidup","اللَّهُمَّ بِكَ {أَصْبَحْنَا وَبِكَ أَمْسَيْنَا|أَمْسَيْنَا وَبِكَ أَصْبَحْنَا}، وَبِكَ نَحْيَا وَبِكَ نَمُوتُ وَإِلَيْكَ {النُّشُورُ|الْمَصِيرُ}","Ya Allah, dengan-Mu kami memasuki {pagi dan petang|petang dan pagi}, dengan-Mu kami hidup dan mati, dan kepada-Mu kami {dibangkitkan|kembali}.","HR. Tirmidzi",1],
+["Kerajaan milik Allah","{أَصْبَحْنَا وَأَصْبَحَ|أَمْسَيْنَا وَأَمْسَى} الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَٰهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ. رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي {هَٰذَا الْيَوْمِ وَخَيْرَ مَا بَعْدَهُ|هَٰذِهِ اللَّيْلَةِ وَخَيْرَ مَا بَعْدَهَا}، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي {هَٰذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ|هَٰذِهِ اللَّيْلَةِ وَشَرِّ مَا بَعْدَهَا}، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ","Kami memasuki waktu {pagi|petang}, dan kerajaan milik Allah. Segala puji bagi Allah, tiada tuhan selain Allah semata. Ya Tuhanku, aku memohon kebaikan {hari ini|malam ini} dan sesudahnya, dan berlindung dari keburukannya, dari kemalasan, keburukan masa tua, azab neraka, dan azab kubur.","HR. Muslim",1],
+["Sayyidul istighfar","اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَٰهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَىٰ عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ","Ya Allah, Engkau Tuhanku, tiada tuhan selain Engkau. Engkau menciptakanku dan aku hamba-Mu, aku memegang janji-Mu semampuku. Aku berlindung dari keburukan perbuatanku, mengakui nikmat-Mu dan dosaku, maka ampunilah aku, sebab hanya Engkau yang mengampuni dosa.","HR. Bukhari",1],
+["Ampunan dan keselamatan","اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي، اللَّهُمَّ اسْتُرْ عَوْرَاتِي وَآمِنْ رَوْعَاتِي، اللَّهُمَّ احْفَظْنِي مِنْ بَيْنِ يَدَيَّ وَمِنْ خَلْفِي وَعَنْ يَمِينِي وَعَنْ شِمَالِي وَمِنْ فَوْقِي، وَأَعُوذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِي","Ya Allah, aku memohon keselamatan di dunia dan akhirat, serta ampunan dan keselamatan dalam agama, dunia, keluarga, dan hartaku. Tutupilah aibku, tenteramkan rasa takutku, dan jagalah aku dari segala arah.","HR. Abu Dawud dan Ibnu Majah",1],
+["Kesehatan","اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَٰهَ إِلَّا أَنْتَ. اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ وَالْفَقْرِ، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ، لَا إِلَٰهَ إِلَّا أَنْتَ","Ya Allah, sehatkanlah badanku, pendengaranku, dan penglihatanku. Aku berlindung kepada-Mu dari kekufuran, kefakiran, dan azab kubur. Tiada tuhan selain Engkau.","HR. Abu Dawud dan Ahmad",3],
+["Berlindung dari keburukan diri","اللَّهُمَّ فَاطِرَ السَّمَاوَاتِ وَالْأَرْضِ، عَالِمَ الْغَيْبِ وَالشَّهَادَةِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي، وَمِنْ شَرِّ الشَّيْطَانِ وَشِرْكِهِ، وَأَنْ أَقْتَرِفَ عَلَىٰ نَفْسِي سُوءًا أَوْ أَجُرَّهُ إِلَىٰ مُسْلِمٍ","Ya Allah, Yang mengetahui yang gaib dan nyata, Pencipta langit dan bumi, aku bersaksi tiada tuhan selain Engkau. Aku berlindung dari keburukan diriku, dari setan dan ajakan syiriknya, serta dari berbuat buruk kepada diriku atau seorang muslim.","HR. Ahmad, Abu Dawud, dan Tirmidzi",1],
+["Perlindungan dari bahaya","بِسْمِ اللهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ","Dengan nama Allah, yang bersama nama-Nya tiada sesuatu pun di bumi dan langit yang membahayakan. Dia Maha Mendengar lagi Maha Mengetahui.","HR. Abu Dawud, Tirmidzi, dan Ibnu Majah",3],
+["Ya Hayyu ya Qayyum","يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ وَلَا تَكِلْنِي إِلَىٰ نَفْسِي طَرْفَةَ عَيْنٍ","Wahai Yang Mahahidup dan Maha Mengurus, dengan rahmat-Mu aku memohon pertolongan. Perbaikilah seluruh urusanku dan jangan serahkan aku kepada diriku walau sekejap.","HR. Nasa’i dan Hakim",1],
+["Tasbih dan pujian","سُبْحَانَ اللهِ وَبِحَمْدِهِ","Mahasuci Allah dan segala puji bagi-Nya.","HR. Muslim",100],
+["Tasbih sebanyak makhluk","سُبْحَانَ اللهِ وَبِحَمْدِهِ: عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ","Mahasuci Allah dan segala puji bagi-Nya, sebanyak makhluk-Nya, seridha diri-Nya, seberat Arsy-Nya, dan sebanyak tinta kalimat-Nya.","HR. Muslim",3,"P"],
+["Kalimat Allah yang sempurna","أَعُوذُ بِكَلِمَاتِ اللهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ","Aku berlindung dengan kalimat Allah yang sempurna dari keburukan makhluk-Nya.","HR. Muslim; 3× menurut riwayat Ibnu Hibban",3,"S"],
+["Tahlil","لَا إِلَٰهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ","Tiada tuhan selain Allah semata, tiada sekutu bagi-Nya. Milik-Nya kerajaan dan pujian, dan Dia Mahakuasa atas segala sesuatu.","HR. Abu Dawud, Ahmad, Bukhari, Muslim; boleh 1×, 10×, atau 100× lebih",10],
+["Istighfar","أَسْتَغْفِرُ اللهَ","Aku memohon ampun kepada Allah.","HR. Nasa’i",100,"P"],
+["Ayat Kursi","اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ","Allah, tiada tuhan selain Dia, Yang Mahahidup lagi terus mengurus makhluk-Nya. Dia tidak mengantuk dan tidak tidur. Milik-Nya apa yang di langit dan di bumi. Tiada yang dapat memberi syafaat di sisi-Nya tanpa izin-Nya. Dia mengetahui apa yang di depan dan di belakang mereka, sedang mereka tidak mengetahui sedikit pun dari ilmu-Nya kecuali yang Dia kehendaki. Kursi-Nya meliputi langit dan bumi, dan Dia tidak berat memelihara keduanya. Dia Mahatinggi lagi Mahaagung.","QS. Al-Baqarah: 255",1],
+["Al-Ikhlas","بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۝ قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ","Katakanlah: Dialah Allah Yang Maha Esa. Allah tempat bergantung segala sesuatu. Dia tidak beranak dan tidak diperanakkan, dan tiada sesuatu pun yang setara dengan-Nya.","QS. Al-Ikhlas; HR. Abu Dawud dan Tirmidzi",3],
+["Al-Falaq","بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۝ قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِنْ شَرِّ مَا خَلَقَ ۝ وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ","Katakanlah: Aku berlindung kepada Tuhan yang menguasai subuh, dari kejahatan makhluk-Nya, dari kejahatan malam apabila gelap, dari kejahatan peniup buhul, dan dari kejahatan pendengki apabila ia dengki.","QS. Al-Falaq; HR. Abu Dawud dan Tirmidzi",3],
+["An-Nas","بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۝ قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَٰهِ النَّاسِ ۝ مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ","Katakanlah: Aku berlindung kepada Tuhan, Raja, dan Sembahan manusia, dari kejahatan bisikan setan yang bersembunyi, yang membisikkan ke dalam dada manusia, dari golongan jin dan manusia.","QS. An-Nas; HR. Abu Dawud dan Tirmidzi",3]];
+const $=i=>document.getElementById(i);let s={f:[],fs:28,t:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'},cat=new Date().getHours()<15?"Pagi":"Petang",fav=false,tab="Beranda",n={};
+try{Object.assign(s,JSON.parse(localStorage.lisan||"{}"))}catch(e){}
+function save(){try{localStorage.lisan=JSON.stringify(s)}catch(e){}}
+function look(){document.documentElement.dataset.theme=s.t;document.documentElement.dataset.warna=s.w||'';document.querySelectorAll('.warna button').forEach(b=>b.className=b.dataset.w===(s.w||'')?'on':'');document.documentElement.style.setProperty('--fs',s.fs+'px')}
+function btn(t,on,fn){const b=document.createElement('button');b.textContent=t;if(on)b.className='on';b.onclick=fn;return b}
+const DH=[["Bangun tidur","الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ","Segala puji bagi Allah yang menghidupkan kami setelah mematikan kami, dan kepada-Nya kami dibangkitkan.","HR. Bukhari"],["Sebelum tidur","بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا","Dengan nama-Mu ya Allah, aku mati dan aku hidup.","HR. Bukhari"],["Sebelum makan","بِسْمِ اللهِ","Dengan nama Allah. Jika lupa di awal, ucapkan: Bismillahi awwalahu wa akhirahu (dengan nama Allah di awal dan akhirnya).","HR. Abu Dawud dan Tirmidzi"],["Setelah makan","الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنِي هَذَا وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ","Segala puji bagi Allah yang memberiku makanan ini dan merezekikannya tanpa daya dan kekuatan dariku.","HR. Abu Dawud, Tirmidzi, dan Ibnu Majah"],["Berpakaian","الْحَمْدُ لِلَّهِ الَّذِي كَسَانِي هَذَا وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ","Segala puji bagi Allah yang memberiku pakaian ini dan merezekikannya tanpa daya dan kekuatan dariku.","HR. Abu Dawud dan Tirmidzi"],["Bercermin","اللَّهُمَّ أَنْتَ حَسَّنْتَ خَلْقِي فَحَسِّنْ خُلُقِي","Ya Allah, Engkau telah memperindah rupaku, maka perindahlah akhlakku.","HR. Ahmad"],["Masuk WC","بِسْمِ اللهِ، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ","Dengan nama Allah. Ya Allah, aku berlindung kepada-Mu dari setan laki-laki dan perempuan.","HR. Bukhari dan Muslim"],["Keluar WC","غُفْرَانَكَ","Aku memohon ampunan-Mu.","HR. Abu Dawud dan Tirmidzi"],["Keluar rumah","بِسْمِ اللهِ تَوَكَّلْتُ عَلَى اللهِ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ","Dengan nama Allah, aku bertawakal kepada Allah. Tiada daya dan kekuatan kecuali dengan pertolongan Allah.","HR. Abu Dawud dan Tirmidzi"],["Masuk rumah","بِسْمِ اللهِ وَلَجْنَا، وَبِسْمِ اللهِ خَرَجْنَا، وَعَلَى اللهِ رَبِّنَا تَوَكَّلْنَا","Dengan nama Allah kami masuk, dengan nama Allah kami keluar, dan kepada Allah, Tuhan kami, kami bertawakal.","HR. Abu Dawud"],["Masuk masjid","اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ","Ya Allah, bukakanlah untukku pintu-pintu rahmat-Mu.","HR. Muslim"],["Keluar masjid","اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ","Ya Allah, aku memohon karunia-Mu.","HR. Muslim"],["Naik kendaraan","سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ وَإِنَّا إِلَىٰ رَبِّنَا لَمُنْقَلِبُونَ","Mahasuci Allah yang menundukkan kendaraan ini bagi kami, padahal kami tidak mampu menguasainya, dan kepada Tuhan kamilah kami kembali.","QS. Az-Zukhruf: 13–14"],["Ketika hujan","اللَّهُمَّ صَيِّبًا نَافِعًا","Ya Allah, jadikanlah hujan yang bermanfaat.","HR. Bukhari"],["Menjenguk orang sakit","لَا بَأْسَ طَهُورٌ إِنْ شَاءَ اللهُ","Tidak mengapa, semoga menjadi penyuci, insya Allah.","HR. Bukhari"],["Bersin","الْحَمْدُ لِلَّهِ","Orang yang bersin mengucapkan: segala puji bagi Allah. Yang mendengar menjawab: Yarhamukallah (semoga Allah merahmatimu). Dibalas: Yahdikumullah wa yushlih balakum (semoga Allah memberi petunjuk dan memperbaiki keadaanmu).","HR. Bukhari"],["Ketika kesulitan","لَا إِلَٰهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ","Tiada tuhan selain Engkau, Mahasuci Engkau, sungguh aku termasuk orang yang zalim.","QS. Al-Anbiya: 87"],["Kebaikan dunia dan akhirat","رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ","Ya Tuhan kami, berilah kami kebaikan di dunia dan di akhirat, serta lindungi kami dari azab neraka.","QS. Al-Baqarah: 201"],["Tambahan ilmu","رَبِّ زِدْنِي عِلْمًا","Ya Tuhanku, tambahkanlah ilmu kepadaku.","QS. Thaha: 114"],["Untuk orang tua","رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا","Ya Tuhanku, sayangilah keduanya sebagaimana mereka mendidikku waktu kecil.","QS. Al-Isra: 24"]];
+let surat=0;
+const API='https://equran.id/api/v2/surat';
+async function ambil(n){const k='quran'+n;try{const c=localStorage.getItem(k);if(c)return JSON.parse(c)}catch(e){}
+const r=await fetch(n?API+'/'+n:API);if(!r.ok)throw 0;const d=(await r.json()).data;try{localStorage.setItem(k,JSON.stringify(d))}catch(e){}return d}
+function el(tag,text,cls){const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e}
+let hafal=false,tuju=0,obs,baca=false;
+async function quran(){const box=$('quran'),n=surat;s.bm=s.bm||[];s.hf=s.hf||{};if(obs)obs.disconnect();box.replaceChildren(el('p','Memuat…'));
+const go=(x,y)=>{surat=x;tuju=y||0;scrollTo(0,0);quran()};
+try{const d=await ambil(n);if(n!==surat)return;
+if(!n){const cari=el('input',''),ls=el('div',''),top=el('div','');cari.placeholder='Cari surat';
+top.append(ringkas());
+if(s.last)top.append(btn('▶ Terakhir dibaca: '+s.last.nama+' ayat '+s.last.a,1,()=>go(s.last.n,s.last.a)));
+if(s.bm.length){const m=el('details','');m.append(el('summary','🔖 Bookmark ('+s.bm.length+')'),...s.bm.map(x=>{const p=el('p','');p.append(btn(x.nama+' ayat '+x.a,0,()=>go(x.n,x.a)));return p}));top.append(m)}
+const isi=()=>ls.replaceChildren(...d.filter(x=>(x.nomor+' '+x.namaLatin+' '+x.arti).toLowerCase().includes(cari.value.toLowerCase())).map(x=>{const c=el('article','');c.append(btn(x.nomor+'. '+x.namaLatin,0,()=>go(x.nomor)),el('p',x.arti+', '+x.jumlahAyat+' ayat · hafal '+Object.keys(s.hf).filter(k=>k.startsWith(x.nomor+':')).length),el('p',x.nama,'ar'));return c}));
+cari.oninput=isi;isi();box.replaceChildren(top,cari,ls);return}
+const nav=el('p',''),prog=el('p',''),hit=()=>prog.textContent='Hafal '+d.ayat.filter(y=>s.hf[n+':'+y.nomorAyat]).length+' dari '+d.ayat.length+' ayat';hit();
+nav.append(btn('Daftar surat',0,()=>go(0)));if(n>1)nav.append(' ',btn('‹ Surat',0,()=>go(n-1)));if(n<114)nav.append(' ',btn('Surat ›',0,()=>go(n+1)));
+nav.append(' ',btn(hafal?'Mode hafalan: aktif':'Mode hafalan',hafal,()=>{hafal=!hafal;baca=false;const v=[...box.querySelectorAll('article')].find(c=>c.getBoundingClientRect().bottom>80);go(n,v?+v.dataset.a:0)}));
+box.classList.toggle('baca',baca);
+nav.append(' ',btn(baca?'Mode baca: aktif':'Mode baca',baca,()=>{const v=[...box.querySelectorAll('article')].find(c=>c.getBoundingClientRect().bottom>80);baca=!baca;hafal=false;go(n,v?+v.dataset.a:0)}));
+const list=d.ayat.map(y=>{const no=y.nomorAyat,k=n+':'+no,c=el('article',''),isi=el('div','',hafal?'tutup':''),bar=el('div','');c.dataset.a=no;
+isi.append(el('p',y.teksArab,'ar'),el('p',y.teksIndonesia));isi.onclick=()=>{if(hafal)isi.classList.toggle('tutup')};
+const ada=()=>s.bm.some(x=>x.n===n&&x.a===no);
+const bm=btn(ada()?'🔖 Tersimpan':'Bookmark',ada(),()=>{if(ada())s.bm=s.bm.filter(x=>!(x.n===n&&x.a===no));else s.bm.push({n,a:no,nama:d.namaLatin});save();bm.textContent=ada()?'🔖 Tersimpan':'Bookmark';bm.className=ada()?'on':''});
+const hf=btn(s.hf[k]?'✓ Hafal':'Tandai hafal',s.hf[k],()=>{if(s.hf[k])delete s.hf[k];else s.hf[k]=1;save();hf.textContent=s.hf[k]?'✓ Hafal':'Tandai hafal';hf.className=s.hf[k]?'on':'';hit()});
+const tl=btn('📍 Terakhir baca',0,()=>tandai());tl.className='tl';
+const tandai=()=>{s.last={n,a:no,nama:d.namaLatin};save();box.querySelectorAll('article').forEach(x=>x.classList.toggle('akhir',x===c))};
+if(s.last&&s.last.n===n&&s.last.a===no)c.classList.add('akhir');c.onclick=()=>{if(baca)tandai()};
+bar.append(tl,' ',bm,' ',hf);if(hafal){let u=0;const ul=btn('Ulang 0×',0,()=>ul.textContent='Ulang '+(++u)+'×');bar.append(' ',ul)}
+c.append(el('small','Ayat '+no),isi,bar);return c});
+box.replaceChildren(nav,el('h2',d.namaLatin+' ('+d.arti+')'),prog,el('small',hafal?'Ketuk ayat untuk membuka atau menutupnya.':baca?'Ketuk ayat untuk menandai terakhir baca.':''),...list,el('small','Sumber teks dan terjemahan: equran.id'));
+if(tuju){list[tuju-1]?.scrollIntoView();tuju=0}
+}
+catch(e){const p=el('article','Al-Qur’an belum bisa dimuat. Sambungkan internet di aplikasi Android, lalu coba lagi. Pratinjau web ini tidak bisa mengambil data.');p.append(' ',btn('Coba lagi',0,quran));box.replaceChildren(p)}}
+const LAT=0.84,LON=112.93,TZ=7;
+function jadwal(t){const R=Math.PI/180,D=t.getTime()/864e5+2440587.5-2451545,g=(357.529+.98560028*D)*R,q=280.459+.98564736*D,L=(q+1.915*Math.sin(g)+.02*Math.sin(2*g))*R,e=(23.439-36e-8*D)*R,
+ra=Math.atan2(Math.cos(e)*Math.sin(L),Math.cos(L))/R/15,dec=Math.asin(Math.sin(e)*Math.sin(L)),eq=((q/15-ra)%24+36)%24-12,noon=12+TZ-LON/15-eq,
+sudut=a=>Math.acos((Math.sin(a*R)-Math.sin(LAT*R)*Math.sin(dec))/(Math.cos(LAT*R)*Math.cos(dec)))/R/15,
+asar=Math.atan(1/(1+Math.tan(Math.abs(LAT*R-dec))))/R,j=(x,k=2)=>Math.ceil(x*60)+k;
+const sub=j(noon-sudut(-20));return [["Imsak",sub-10],["Subuh",sub],["Terbit",j(noon-sudut(-.833),-2)],["Dzuhur",j(noon)],["Ashar",j(noon+sudut(asar))],["Maghrib",j(noon+sudut(-.833))],["Isya",j(noon+sudut(-18))]]}
+const jam=m=>String(Math.floor(m/60)%24).padStart(2,'0')+'.'+String(m%60).padStart(2,'0');
+function wib(){const w=new Date(Date.now()+TZ*36e5);return {hari:new Date(Date.UTC(w.getUTCFullYear(),w.getUTCMonth(),w.getUTCDate(),5)),menit:w.getUTCHours()*60+w.getUTCMinutes()}}
+function berikut(){const w=wib(),x=jadwal(w.hari).find(p=>p[0]!=="Imsak"&&p[0]!=="Terbit"&&p[1]>w.menit);return x?x[0]+' '+jam(x[1])+' WIB':'Subuh besok '+jam(jadwal(new Date(+w.hari+864e5))[1][1])+' WIB'}
+function sholat(){const w=wib(),a=el('article','');a.append(el('h2','Jadwal Sholat Putussibau Selatan'),el('small',w.hari.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})),...jadwal(w.hari).map(p=>{const r=el('p','','baris');r.append(el('span',p[0]),el('b',jam(p[1])+' WIB'));return r}),el('small','Dihitung di HP (Subuh 20°, Isya 18°, ikhtiyat 2 menit). Cocokkan dengan jadwal Kemenag atau masjid setempat.'));$('sholat').replaceChildren(a)}
+function ringkas(){const k=Object.keys(s.hf||{}),a=el('article','');a.append(el('h2','Hafalan: '+k.length+' ayat'),el('small','dari 6236 ayat ('+(k.length/62.36).toFixed(1)+'%), pada '+new Set(k.map(x=>x.split(':')[0])).size+' surat'));return a}
+function data(){const a=el('article',''),t=document.createElement('textarea'),info=el('p',''),isi=()=>({app:'zikir',f:s.f,bm:s.bm||[],hf:s.hf||{},last:s.last||null,w:s.w||'',t:s.t,fs:s.fs,zk:s.zk||{},qs:s.qs||{}});
+t.rows=6;t.placeholder='Teks cadangan';t.setAttribute('aria-label','Teks cadangan');let yakin=false;
+const salin=btn('Buat & salin cadangan',1,()=>{t.value=JSON.stringify(isi());t.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}info.textContent=ok?'Tersalin. Tempel ke chat WhatsApp sendiri atau catatan untuk disimpan.':'Salin teks di kotak secara manual.'});
+const pulih=btn('Pulihkan',0,()=>{let d;try{d=JSON.parse(t.value);if(d.app!=='zikir'||!Array.isArray(d.f)||!Array.isArray(d.bm)||typeof d.hf!=='object'||!d.hf)throw 0}catch(e){info.textContent='Teks cadangan tidak valid. Tempel seluruh teksnya.';return}
+if(!yakin){yakin=true;pulih.textContent='Ketuk lagi untuk menimpa data';return}delete d.app;Object.assign(s,d);save();look();yakin=false;pulih.textContent='Pulihkan';info.textContent='Data berhasil dipulihkan.';$('data').replaceChild(ringkas(),$('data').firstChild)});
+a.append(el('h2','Simpan Data'),el('p','Cadangkan favorit, bookmark, terakhir baca, hafalan, dan tema. Untuk memulihkan, tempel teks cadangan di kotak lalu ketuk Pulihkan.'),salin,t,pulih,info);$('data').replaceChildren(ringkas(),a)}
+const kunci=d=>d.toISOString().slice(0,10),nowKey=()=>kunci(wib().hari);
+const lama=t=>t>=3600?Math.floor(t/3600)+' jam '+Math.round(t%3600/60)+' mnt':Math.round(t/60)+' mnt';
+let ev=null,tick=0;
+setInterval(()=>{if(document.hidden||tab!=="Quran"||!surat)return;s.qs=s.qs||{};const k=nowKey();s.qs[k]=(s.qs[k]||0)+5;if(++tick%6===0)save()},5000);
+function doa(){const q=document.createElement('input'),ls=el('div','');q.placeholder='Cari doa';
+const isi=()=>ls.replaceChildren(...DH.filter(d=>(d[0]+d[2]).toLowerCase().includes(q.value.toLowerCase())).map(d=>{const a=el('article','');a.append(el('h2',d[0]),el('p',d[1],'ar'),el('p',d[2]),el('small',d[3]));return a}));
+q.oninput=isi;isi();$('doa').replaceChildren(q,ls)}
+function evaluasi(){s.zk=s.zk||{};s.qs=s.qs||{};const w=wib().hari;if(!ev)ev={y:w.getUTCFullYear(),m:w.getUTCMonth(),sel:kunci(w)};
+const ym=ev.y+'-'+String(ev.m+1).padStart(2,'0'),jml=new Date(Date.UTC(ev.y,ev.m+1,0)).getUTCDate(),off=(new Date(Date.UTC(ev.y,ev.m,1)).getUTCDay()+6)%7;
+const geser=x=>{const d=new Date(Date.UTC(ev.y,ev.m+x,1));ev.y=d.getUTCFullYear();ev.m=d.getUTCMonth();ev.sel=null;evaluasi()};
+const hd=el('p','','baris');hd.append(btn('‹',0,()=>geser(-1)),el('b',new Date(Date.UTC(ev.y,ev.m,1)).toLocaleDateString('id-ID',{month:'long',year:'numeric',timeZone:'UTC'})),btn('›',0,()=>geser(1)));
+const kal=el('div','','kal');['Sen','Sel','Rab','Kam','Jum','Sab','Min'].forEach(x=>kal.append(el('small',x)));for(let i=0;i<off;i++)kal.append(el('span',''));
+let P=0,S=0,B=0,Q=0;
+for(let i=1;i<=jml;i++){const k=ym+'-'+String(i).padStart(2,'0'),z=s.zk[k]||{},q=s.qs[k]||0;if(z.p)P++;if(z.s)S++;if(z.p&&z.s)B++;Q+=q;
+const b=el('button',i+'\n'+(z.p?'P':'')+(z.s?'S':'')+(q>=60?' '+Math.round(q/60)+'m':''),'hari '+((z.p&&z.s)?'penuh':(z.p||z.s)?'sebagian':'')+(k===ev.sel?' pilih':''));b.onclick=()=>{ev.sel=k;evaluasi()};kal.append(b)}
+const total=Object.values(s.qs).reduce((a,b)=>a+b,0),r=el('article','');
+r.append(el('h2','Ringkasan bulan ini'),el('p','Dzikir pagi: '+P+' hari · petang: '+S+' hari · lengkap: '+B+' hari'),el('p','Baca Al-Qur’an: '+lama(Q)+' (seluruhnya '+lama(total)+')'),el('small','P = dzikir pagi, S = petang, m = menit baca Al-Qur’an. Waktu baca dihitung saat surat terbuka di layar.'));
+const out=[hd,kal,r];
+if(ev.sel){const z=s.zk[ev.sel]||{},d=el('article',''),tg=k=>()=>{s.zk[ev.sel]=s.zk[ev.sel]||{};s.zk[ev.sel][k]=!s.zk[ev.sel][k];save();evaluasi()};
+d.append(el('h2',new Date(ev.sel+'T05:00:00Z').toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'})),el('p','Baca Al-Qur’an: '+lama(s.qs[ev.sel]||0)),btn(z.p?'✓ Dzikir pagi':'Tandai dzikir pagi',z.p,tg('p')),' ',btn(z.s?'✓ Dzikir petang':'Tandai dzikir petang',z.s,tg('s')));out.splice(2,0,d)}
+$('eval').replaceChildren(...out)}
+function draw(){save();$('tandai').hidden=true;
+if(tab==="Evaluasi"||tab==="Doa"){['data','sholat','home','list','cari','info','quran'].forEach(i=>$(i).hidden=true);$('eval').hidden=tab!=="Evaluasi";$('doa').hidden=tab!=="Doa";tab==="Evaluasi"?evaluasi():doa();return}
+$('eval').hidden=$('doa').hidden=true;
+$('cats').replaceChildren(...["Beranda","Pagi","Petang","Quran","Favorit"].map(t=>btn(t,t===tab,()=>{tab=t;if(t==="Pagi"||t==="Petang")cat=t;fav=t==="Favorit";scrollTo(0,0);draw()})));
+$('data').hidden=tab!=="Data";if(tab==="Data"){$('sholat').hidden=$('home').hidden=$('list').hidden=$('cari').hidden=$('info').hidden=$('quran').hidden=true;data();return}
+$('sholat').hidden=tab!=="Sholat";if(tab==="Sholat"){$('home').hidden=$('list').hidden=$('cari').hidden=$('info').hidden=$('quran').hidden=true;sholat();return}
+$('next').textContent='Sholat berikutnya: '+berikut();
+const home=tab==="Beranda";$('home').hidden=!home;if(home){$('list').hidden=$('cari').hidden=$('info').hidden=$('quran').hidden=true;return}
+const guide=tab==="Panduan";$('info').hidden=!guide;$('list').hidden=$('cari').hidden=guide;
+const qt=tab==="Quran";$('quran').hidden=!qt;if(qt){$('list').hidden=$('cari').hidden=true;quran();return}
+const td=$('tandai');td.hidden=guide||fav;if(!td.hidden){s.zk=s.zk||{};const kk=nowKey(),wh=cat==="Pagi"?'p':'s',ok=(s.zk[kk]||{})[wh];td.replaceChildren(btn(ok?'✓ Dzikir '+cat+' hari ini selesai':'Tandai dzikir '+cat+' hari ini selesai',ok,()=>{s.zk[kk]=s.zk[kk]||{};s.zk[kk][wh]=!ok;save();draw()}))}
+const k=cat==="Pagi"?1:2,pick=t=>t.replace(/\{([^|}]*)\|([^}]*)\}/g,(m,x,y)=>k===1?x:y),q=$('cari').value.toLowerCase();
+const r=D.filter(d=>(!d[5]||d[5]===(k===1?"P":"S"))&&(!fav||s.f.includes(d[0]))&&(d[0]+pick(d[2])).toLowerCase().includes(q));
+$('list').replaceChildren(...r.map(d=>{const no=D.filter(x=>!x[5]||x[5]===(k===1?"P":"S")).indexOf(d)+1;const a=document.createElement('article');
+a.innerHTML=`<h2>${no}. ${d[0]}</h2><p class="ar" lang="ar">${pick(d[1])}</p><p>${pick(d[2])}</p><small>${d[3]}, dibaca ${d[4]}×</small><p></p>`;
+const i=cat+d[0],c=n[i]||0;
+a.lastElementChild.append(btn((c>=d[4]?"Selesai ":"Hitung ")+c+"/"+d[4],c>=d[4],()=>{if(c<d[4]){n[i]=c+1;navigator.vibrate?.(20);draw()}})," ",btn("Ulang",0,()=>{n[i]=0;draw()})," ",btn(s.f.includes(d[0])?"★ Favorit":"☆ Favorit",0,()=>{s.f=s.f.includes(d[0])?s.f.filter(x=>x!==d[0]):[...s.f,d[0]];save();draw()}));return a}));
+if(!r.length)$('list').textContent=fav?"Belum ada favorit yang cocok.":"Tidak ditemukan. Coba kata lain."}
+$('cari').oninput=draw;
+document.querySelectorAll('.warna button').forEach(b=>b.onclick=()=>{s.w=b.dataset.w;look();save()});
+function buka(t){tab=t;if(t==="Pagi"||t==="Petang")cat=t;fav=t==="Favorit";scrollTo(0,0);draw()}
+document.querySelectorAll('.ubin').forEach(b=>b.onclick=()=>b.dataset.t?buka(b.dataset.t):$('tema').click());
+$('q2').onkeydown=e=>{if(e.key==="Enter"){$('cari').value=$('q2').value;buka(new Date().getHours()<15?"Pagi":"Petang")}};
+$('tema').onclick=()=>{s.t=s.t==='dark'?'light':'dark';look();save()};
+$('besar').onclick=()=>{s.fs=Math.min(44,s.fs+3);look();save()};
+$('kecil').onclick=()=>{s.fs=Math.max(22,s.fs-3);look();save()};
+look();draw();
+</script></body></html>
